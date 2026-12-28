@@ -3,10 +3,9 @@ name: java-middleware-hunting
 description: "Spring Cloud Alibaba / Java 企业中间件 / 阿里云授权渗透专项。用于 Java 指纹已确认后，按版本矩阵与行为证据测试 Nacos、Sentinel、Seata、RocketMQ、SchedulerX、Spring Boot Actuator、Spring Cloud Gateway/Config/Function/Bus、Dubbo/HSF、Druid、Fastjson2、Shiro、Tomcat、XXL-JOB，以及 ECS 元数据、AccessKey、OSS、RAM、ACK、SLS、云 Redis 等阿里云常见攻击面。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   updated: "2026-12-28"
-  upstream: "https://github.com/chu0119/Pojun/tree/main/skills/java-middleware-hunting"
-compatibility: "ARTEX / Pojun / agentskills.io style SKILL.md"
+compatibility: "agentskills.io style SKILL.md"
 tags:
   - java
   - spring-cloud-alibaba
@@ -17,8 +16,8 @@ tags:
 
 # Java Middleware Hunting — Spring Cloud Alibaba Edition
 
-用于**已获授权**的 Java / Spring Cloud Alibaba 目标。原版 44 行 Skill 的增补版：保留“先指纹、再版本、
-再行为验证”，并把 SCA 专属组件、版本矩阵与跨组件链拆到 references。
+用于**已获授权**的 Java / Spring Cloud Alibaba / 阿里云目标。以“先指纹、再版本、
+再行为验证”为主线，把 SCA 专属组件、版本矩阵与跨组件链拆到 references。
 
 ## 何时启用
 
@@ -40,8 +39,7 @@ tags:
 3. **版本要准。** SCA BOM 只说明配套版本；必须从 Actuator/SBOM、pom / dependency tree、
    jar 内 `pom.properties`、状态接口或错误页核对。拿不到版本就先行为探测。
 4. **CVE 不写死在脑子里。** 先查漏洞情报 / 官方公告；注意 CVSS、版本区间、backport、KEV。
-   在 Pojun 用 `search_vulns` / `get_vuln` / `get_poc`，并读 `component-vuln-intel`；
-   在 BaaRai 用 `cve_lookup`、Web 搜索、Bash / nuclei。
+   使用你所用 Agent 的漏洞情报工具、Web 搜索、Bash / nuclei。
 5. **报告固定字段：** 组件 + 版本 + CVE/配置 + 验证方式 + 影响 + 修复版本/配置。
    只有版本匹配写 `medium` 并标“行为未验证”；KEV 命中标“在野利用”。
 
@@ -106,8 +104,8 @@ tags:
 - Seata / RocketMQ Dashboard 默认凭据、Sentinel 默认登录均随版本/发行版变化；查对应版本。
 - 只发必要请求：默认口令限次数、避免锁号；扫描器/利用脚本先读代码；
   改配置、改规则、发任务、`POST /shutdown` 都是变更。
-- 在 BaaRai 中留意 `SUSPECTED_DECOY_TRAP` / `SUSPECTED_LLM_HONEYPOT`：只有全部 proof 来自
-  被怀疑的诱饵线路时，`prove_goal` 会被拒。不要拿诱饵上的发现强行结案。
+- 如果运行平台提供 decoy / honeypot 信号，把“怀疑”标记与独立验证（OOB / 回显 / 另一条流量）
+  一起写清；不要拿可能来自诱饵线路的发现强行结案。
 
 ## 输出格式（finding / final report）
 

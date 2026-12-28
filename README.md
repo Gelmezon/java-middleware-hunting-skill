@@ -1,11 +1,11 @@
 # java-middleware-hunting-skill
 
 一个面向 **Spring Cloud Alibaba / Java 企业中间件 / 阿里云** 的授权安全学习与测试 Skill 项目。
-它补强了 Pojun 原有 `java-middleware-hunting` 的 SCA 版本矩阵、组件入口和跨组件攻击链，
+它提供 SCA 版本矩阵、组件入口和跨组件攻击链，
 并补充 ECS 元数据、AccessKey、OSS、RAM、ACK、SLS、云 Redis 等阿里云常见攻击面；
 `SKILL.md` 保持简短，详细内容放在 `references/`，由 Agent 按需读取。
 
-> 适用：Pojun、BaaRai/ARTEX 或其他兼容 `SKILL.md` 的 Agent。
+> 适用：任何支持 `SKILL.md` 的 Agent 平台。
 > 仅用于**已获授权**的目标；扫描与利用默认只读优先，不把“版本匹配”当成漏洞。
 > **免责声明：本项目仅供学习、研究及合法授权测试使用，详见文末。**
 
@@ -35,23 +35,22 @@ java-middleware-hunting-skill/
 
 ## 安装
 
-### Pojun / 兼容 ARTEX skills 的目录
+### 通用 SKILL.md 平台
 
 把 `skills/java-middleware-hunting` 整个目录复制到目标平台的 `skills/` 下，重启并给
 planner / worker 打开可见性：
 
 ```powershell
-Copy-Item .\skills\java-middleware-hunting '<Pojun>\skills\' -Recurse -Force
+Copy-Item .\skills\java-middleware-hunting '<目标平台>\skills\' -Recurse -Force
 ```
 
-### BaaRai/ARTEX
+### 作为独立技能目录使用
 
-1. 把 `skills/java-middleware-hunting` 复制到 ARTEX 的 `skills/`。
+1. 把 `skills/java-middleware-hunting` 复制到目标 Agent 的 `skills/`。
 2. 在 Web 的 Skill / Agent 可见性配置中给 planner、worker 打开。
-3. 用 Docker 且使用自定义 Skill 时，确认 host 的 `skills` 目录同时挂到 `artex` 与
-   `artex-runner`（沙箱 Worker 需要能读到 reference 文件）。
-4. 当前 BaaRai 代码的沙箱默认在 `/app/skills` 内带内置 skills；自己挂载时按主仓库的
-   custom skills 说明处理，升级后重挂。
+3. 如果 Agent 运行在容器中，确认 `references/` 对执行 Worker 也可读——
+   部分平台只挂载 `SKILL.md` 是不够的。
+4. 平台升级或重建时保留自定义 skills；重新确认可见性配置。
 
 ## 内容快照
 
@@ -70,8 +69,8 @@ Copy-Item .\skills\java-middleware-hunting '<Pojun>\skills\' -Recurse -Force
 
 - **Spring Cloud Alibaba 的 BOM 版本不是线上实际版本**。先查 Actuator/SBOM、pom、
   jar 内 pom.properties、状态接口，再用版本区间；版本匹配仅作低置信度线索。
-- **版本和公告会变化**：CVE 不写死在主 Skill；Pojun 用 `component-vuln-intel` /
-  `search_vulns` / `get_vuln` / `get_poc`，BaaRai 用 `cve_lookup` / Web search。
+- **版本和公告会变化**：CVE 不写死在主 Skill；请结合所用 Agent 的漏洞情报工具、Web 搜索和
+  官方公告，核对版本区间、backport 与 KEV。
 - 只有 **OOB、无害回显或双流量行为证据** 才能把线索提升为 finding。
 - 默认口令、控制台路径、端口随版本和发行版不同；尤其 Nacos 2.x 与 3.x 的 console
   端口/路径不同。每次读取目标版本/部署材料，不要盲套示例。
@@ -84,8 +83,6 @@ Copy-Item .\skills\java-middleware-hunting '<Pojun>\skills\' -Recurse -Force
   2022 / 2021 / 2.2.x 各页）
 - Nacos 官方部署/控制台文档：<https://nacos.io/>
 - Sentinel 官方文档：<https://sentinelguard.io/zh-cn/>
-- Pojun 原 `java-middleware-hunting`：<https://github.com/chu0119/Pojun/tree/main/skills/java-middleware-hunting>
-- BaaRai/ARTEX：<https://github.com/BaaRai/ARTEX>
 - 阿里云 ECS 实例元数据：<https://help.aliyun.com/zh/ecs/user-guide/view-instance-metadata>
 - 阿里云 OSS AccessKey 泄漏风险：<https://help.aliyun.com/zh/oss/user-guide/reduce-the-risks-of-unauthorized-access-caused-by-accesskey-pair-leaks>
 - 阿里云云数据库 Redis 公网/白名单风险通告：<https://www.aliyun.com/notice/118910>
@@ -106,7 +103,7 @@ Copy-Item .\skills\java-middleware-hunting '<Pojun>\skills\' -Recurse -Force
    改规则、写任务、重启/关闭服务等）。请先在隔离环境或可回滚的授权范围验证，并自行备份。
 4. **风险自担。** 作者与贡献者不对因使用本项目造成的任何直接或间接损失、数据丢失、
    业务中断、账号封禁、数据泄露、法律纠纷或其他后果承担责任。
-5. **非官方项目。** 本项目不是阿里巴巴、阿里云、Spring、Pojun 或 BaaRai/ARTEX 的官方文档，
+5. **非官方项目。** 本项目不是阿里巴巴、阿里云、Spring 等任何项目的官方文档，
    与上述项目没有隶属或背书关系；相关商标归各自权利人所有。
 
 > 简单说：**仅供学习与授权测试使用；先授权、先只读、先备份，风险自担。**

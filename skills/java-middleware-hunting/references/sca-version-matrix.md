@@ -51,8 +51,8 @@
 - Spring Boot 3.x 和 2.x 的 Actuator 默认暴露、路径、依赖包名可能不同；
   3.x 的 SBOM endpoint 也依赖配置。
 - 只有版本匹配 → 写 `medium + 行为未验证`；必须 OOB / 无害回显 / 双流量验证。
-- CVE 查询走 `component-vuln-intel` / `search_vulns` → `get_vuln` → `get_poc`，
-  或 BaaRai 的 `cve_lookup` / Web 搜索；不要只凭记忆写版本区间。
+- CVE 查询使用你所用 Agent 的漏洞情报工具、官方公告与 Web 搜索，
+  不要只凭记忆写版本区间。
 
 ## 旧工程里的典型搭配
 

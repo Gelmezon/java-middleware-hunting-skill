@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-28
+
+- 去除文档中的历史平台关联、链接、平台名、工具名与专属术语，项目作为独立 Skill 呈现。
+- `SKILL.md` 版本升为 0.3.0；README 安装说明改为平台通用表述。
+
 ## 0.2.0 — 2026-12-28
 
 - 新增 `references/aliyun-common-vulnerabilities.md`：
