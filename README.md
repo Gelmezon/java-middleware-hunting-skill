@@ -1,11 +1,13 @@
 # java-middleware-hunting-skill
 
-一个面向 **Spring Cloud Alibaba / Java 企业中间件** 的授权安全测试 Skill 项目。
+一个面向 **Spring Cloud Alibaba / Java 企业中间件 / 阿里云** 的授权安全学习与测试 Skill 项目。
 它补强了 Pojun 原有 `java-middleware-hunting` 的 SCA 版本矩阵、组件入口和跨组件攻击链，
-并保持 `SKILL.md` 简短；详细内容放在 `references/`，由 Agent 按需读取。
+并补充 ECS 元数据、AccessKey、OSS、RAM、ACK、SLS、云 Redis 等阿里云常见攻击面；
+`SKILL.md` 保持简短，详细内容放在 `references/`，由 Agent 按需读取。
 
 > 适用：Pojun、BaaRai/ARTEX 或其他兼容 `SKILL.md` 的 Agent。
 > 仅用于**已获授权**的目标；扫描与利用默认只读优先，不把“版本匹配”当成漏洞。
+> **免责声明：本项目仅供学习、研究及合法授权测试使用，详见文末。**
 
 ## 目录结构
 
@@ -27,6 +29,7 @@ java-middleware-hunting-skill/
             ├── spring-cloud.md
             ├── dubbo.md
             ├── enterprise-middleware.md
+            ├── aliyun-common-vulnerabilities.md
             └── chains.md
 ```
 
@@ -58,6 +61,8 @@ Copy-Item .\skills\java-middleware-hunting '<Pojun>\skills\' -Recurse -Force
 - Spring Cloud：Actuator、Gateway、Config、Function、Bus、Stream、OpenFeign、LoadBalancer。
 - Java 企业面：Dubbo/HSF、Druid、Fastjson2、H2、Shiro、Log4j2、Tomcat/WebLogic、
   XXL-JOB、Jenkins、Confluence、GitLab、国产信创 Java 容器等。
+- 阿里云：ECS 元数据 `100.100.100.200` 与 RAM Role、AccessKey / STS 泄漏、RAM 权限、
+  OSS、云数据库 Redis / Tair、RDS、ACK、SLS、MSE / EDAS / SAE、Function Compute、云助手。
 - 跨越组件的链：Nacos → 配置 → MySQL/XXL-JOB；Actuator → heapdump/env → 凭据；
   Nacos → Dubbo provider；Gateway Actuator → SpEL；RocketMQ 消息 → 下游凭据。
 
@@ -81,8 +86,30 @@ Copy-Item .\skills\java-middleware-hunting '<Pojun>\skills\' -Recurse -Force
 - Sentinel 官方文档：<https://sentinelguard.io/zh-cn/>
 - Pojun 原 `java-middleware-hunting`：<https://github.com/chu0119/Pojun/tree/main/skills/java-middleware-hunting>
 - BaaRai/ARTEX：<https://github.com/BaaRai/ARTEX>
+- 阿里云 ECS 实例元数据：<https://help.aliyun.com/zh/ecs/user-guide/view-instance-metadata>
+- 阿里云 OSS AccessKey 泄漏风险：<https://help.aliyun.com/zh/oss/user-guide/reduce-the-risks-of-unauthorized-access-caused-by-accesskey-pair-leaks>
+- 阿里云云数据库 Redis 公网/白名单风险通告：<https://www.aliyun.com/notice/118910>
 
 快照日期：2026-12-28。
+
+## 免责声明（仅供学习使用）
+
+**本项目（包括 `SKILL.md`、`references/`、示例命令、版本与漏洞描述）仅供网络安全学习、教学、
+研究以及经合法授权的安全测试使用，不构成任何专业安全服务、法律意见或对特定环境的保证。**
+
+1. **仅限授权目标。** 使用前请确认你已取得目标所有者明确、有效的书面授权，并遵守授权范围、
+   测试规则（ROE）及适用法律法规。不得用于未授权的扫描、探测、入侵、横向移动或数据访问。
+2. **学习性资料，不保证准确完整。** 端口、默认口令、控制台路径、版本关系、CVE/公告及利用条件
+   可能随时间和版本变化；本项目不保证其准确、完整或适用于你的环境。执行前请对照官方文档、
+   目标版本与漏洞情报。
+3. **变更操作先备份。** 示例可能包含只读探测，也可能包含会改变目标状态的命令（修改配置、
+   改规则、写任务、重启/关闭服务等）。请先在隔离环境或可回滚的授权范围验证，并自行备份。
+4. **风险自担。** 作者与贡献者不对因使用本项目造成的任何直接或间接损失、数据丢失、
+   业务中断、账号封禁、数据泄露、法律纠纷或其他后果承担责任。
+5. **非官方项目。** 本项目不是阿里巴巴、阿里云、Spring、Pojun 或 BaaRai/ARTEX 的官方文档，
+   与上述项目没有隶属或背书关系；相关商标归各自权利人所有。
+
+> 简单说：**仅供学习与授权测试使用；先授权、先只读、先备份，风险自担。**
 
 ## License
 

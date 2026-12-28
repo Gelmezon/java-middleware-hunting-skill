@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-28
+
+- 新增 `references/aliyun-common-vulnerabilities.md`：
+  ECS 元数据 / RAM Role 临时凭据、AccessKey / STS、RAM、OSS、云 Redis / Tair、RDS、
+  ACK、SLS、MSE / EDAS / SAE、Function Compute、云助手等阿里云常见攻击面。
+- `SKILL.md` 增加阿里云触发词、参考路由和速查表，版本升为 0.2.0。
+- README 增加“仅供学习使用”免责声明及阿里云官方参考链接。
+
 ## 0.1.0 — 2026-12-28
 
 - 新建 `java-middleware-hunting` 的 Spring Cloud Alibaba 取向 Skill 项目。

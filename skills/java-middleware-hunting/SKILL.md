@@ -1,9 +1,9 @@
 ---
 name: java-middleware-hunting
-description: "Spring Cloud Alibaba / Java 企业中间件授权渗透专项。用于 Java 指纹已确认后，按版本矩阵与行为证据测试 Nacos、Sentinel、Seata、RocketMQ、SchedulerX、Spring Boot Actuator、Spring Cloud Gateway/Config/Function/Bus、Dubbo/HSF、Druid、Fastjson2、Shiro、Tomcat、XXL-JOB 等高频组件。"
+description: "Spring Cloud Alibaba / Java 企业中间件 / 阿里云授权渗透专项。用于 Java 指纹已确认后，按版本矩阵与行为证据测试 Nacos、Sentinel、Seata、RocketMQ、SchedulerX、Spring Boot Actuator、Spring Cloud Gateway/Config/Function/Bus、Dubbo/HSF、Druid、Fastjson2、Shiro、Tomcat、XXL-JOB，以及 ECS 元数据、AccessKey、OSS、RAM、ACK、SLS、云 Redis 等阿里云常见攻击面。"
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   updated: "2026-12-28"
   upstream: "https://github.com/chu0119/Pojun/tree/main/skills/java-middleware-hunting"
 compatibility: "ARTEX / Pojun / agentskills.io style SKILL.md"
@@ -30,6 +30,8 @@ tags:
 - SCA 组件：Nacos、Sentinel、Seata、RocketMQ、SchedulerX、Dubbo / HSF；
 - 常见 Java 企业组件：Druid、Fastjson/Fastjson2、Shiro、Log4j2、H2 Console、XXL-JOB、
   Jenkins、Confluence、GitLab、WebLogic、Tomcat。
+- 阿里云线索：`100.100.100.200`、`LTAI` / `STS.`、`aliyuncs.com`、OSS、RAM、ACK、SLS、
+  云数据库 Redis / Tair、MSE、EDAS / SAE、SchedulerX、云助手。
 
 ## 铁律
 
@@ -56,6 +58,7 @@ tags:
 | Actuator / Gateway / Config / Function / Bus / Stream | `references/spring-cloud.md` |
 | Dubbo / HSF、20880、22222、QoS | `references/dubbo.md` |
 | Druid、Fastjson2、Shiro、Tomcat、WebLogic、XXL-JOB 等 | `references/enterprise-middleware.md` |
+| 阿里云：ECS 元数据、AccessKey、RAM、OSS、ACK、SLS、云 Redis | `references/aliyun-common-vulnerabilities.md` |
 | 已有一个发现，想串到下一个组件 | `references/chains.md` |
 
 按需读取 reference，不要一次把所有文件塞进上下文。
@@ -90,6 +93,7 @@ tags:
 | Dubbo / HSF | Nacos 服务表 → provider / QoS | 端口行为 + 序列化/泛化调用有真实回执 |
 | XXL-JOB | accessToken / 无签名 Cookie / 调度库 | 读到任务并看到触发日志；写任务前确认授权 |
 | Druid | `/druid/index.html` | 未授权/弱口令见到数据源、SQL、连接串 |
+| 阿里云 | `100.100.100.200` 元数据 / `LTAI` `STS.` AK / OSS / RAM | 先用 `GetCallerIdentity` / 只读 API 验活和权限；勿扫非授权资源 |
 
 ## 误报与安全
 
