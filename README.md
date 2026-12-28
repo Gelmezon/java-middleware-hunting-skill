@@ -15,7 +15,6 @@
 java-middleware-hunting-skill/
 ├── README.md
 ├── LICENSE
-├── CHANGELOG.md
 └── skills/
     └── java-middleware-hunting/
         ├── SKILL.md
